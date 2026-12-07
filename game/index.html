@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PITCHBLITZ — 5v5 Arcade Tactical Soccer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+
+  <!-- Broadcast bar -->
+  <header id="topbar">
+    <div class="side side-home">
+      <span class="dot dot-home"></span>
+      <span class="code">AZU</span>
+      <span class="score" id="score-home">0</span>
+    </div>
+    <div class="clockbox">
+      <span id="phase-label">PRE-MATCH</span>
+      <span id="clock-label">01:30</span>
+    </div>
+    <div class="side side-away">
+      <span class="score" id="score-away">0</span>
+      <span class="code">CRM</span>
+      <span class="dot dot-away"></span>
+    </div>
+    <div class="topbtns">
+      <button id="btn-sound" type="button" title="Sound on/off (M)">SOUND ON</button>
+      <button id="btn-pause" type="button" title="Pause (P)">PAUSE</button>
+    </div>
+  </header>
+
+  <!-- Pitch -->
+  <div id="field-wrap">
+    <canvas id="game-canvas" width="1120" height="680"></canvas>
+
+    <div id="goal-flash" class="gone">
+      <div class="flash-word">GOAL!</div>
+      <div class="flash-team" id="goal-flash-team">AZURE UNITED</div>
+    </div>
+
+    <!-- Menu screen -->
+    <section id="scr-menu" class="screen">
+      <div class="card">
+        <div class="kicker">ARCADE TACTICAL SOCCER &middot; 5 v 5</div>
+        <h1>PITCHBLITZ</h1>
+        <p class="blurb">Azure United vs Crimson Athletic under the floodlights. Dribble, pass,
+        bend it round the keeper &mdash; and beat the clock.</p>
+        <div class="keys">
+          <div><b>WASD / Arrows</b> run</div>
+          <div><b>Hold Space / Mouse</b> charge shot, release to fire</div>
+          <div><b>E</b> pass &middot; <b>Shift</b> sprint</div>
+          <div><b>P</b> pause &middot; <b>M</b> sound</div>
+        </div>
+        <div class="durrow">
+          <span>Match length</span>
+          <button type="button" class="dur" data-dur="60">60s</button>
+          <button type="button" class="dur on" data-dur="90">90s</button>
+          <button type="button" class="dur" data-dur="180">3:00</button>
+        </div>
+        <button id="btn-kickoff" class="big" type="button">KICK OFF</button>
+      </div>
+    </section>
+
+    <!-- Pause screen -->
+    <section id="scr-pause" class="screen gone">
+      <div class="card">
+        <div class="kicker">MATCH SUSPENDED</div>
+        <h1>PAUSED</h1>
+        <p class="blurb">Catch your breath. The clock is stopped.</p>
+        <button id="btn-resume" class="big" type="button">RESUME</button>
+        <button id="btn-restart1" class="ghost" type="button">RESTART MATCH</button>
+      </div>
+    </section>
+
+    <!-- Full-time screen -->
+    <section id="scr-full" class="screen gone">
+      <div class="card">
+        <div class="kicker">THE WHISTLE HAS GONE</div>
+        <h1>FULL TIME</h1>
+        <p class="blurb" id="verdict">DRAW</p>
+        <table id="stat-table">
+          <tr><td>Shots (on target)</td><td id="st-shots">0 (0) &ndash; 0 (0)</td></tr>
+          <tr><td>Possession</td><td id="st-poss">50% &ndash; 50%</td></tr>
+          <tr><td>Passes completed</td><td id="st-passes">0 &ndash; 0</td></tr>
+          <tr><td>Final score</td><td id="st-score">0 &ndash; 0</td></tr>
+        </table>
+        <button id="btn-again" class="big" type="button">PLAY AGAIN</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Player dashboard -->
+  <footer id="dashbar">
+    <div class="meter">
+      <label>SHOT POWER</label>
+      <div class="track"><div id="power-fill"></div></div>
+    </div>
+    <div class="meter">
+      <label>STAMINA</label>
+      <div class="track"><div id="stam-fill"></div></div>
+    </div>
+    <div class="who">
+      <label>ON THE BALL</label>
+      <span id="who-label">#9 &middot; FORWARD</span>
+    </div>
+  </footer>
+
+</div>
+<script src="game.js"></script>
+</body>
+</html>
